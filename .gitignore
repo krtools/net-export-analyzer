@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# Captures contain every URL you visited and details of your network. Never commit them.
+captures/
+TEMP_TEST_DATA/
+*.log
+.vite/
+# Local assistant settings
+.claude/

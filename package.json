@@ -1,0 +1,39 @@
+{
+  "name": "net-export-analyzer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only viewer and analyzer for Chrome/Edge net-export (NetLog) captures",
+  "license": "MIT",
+  "homepage": "https://krtools.github.io/net-export-analyzer/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/krtools/net-export-analyzer.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "cli": "tsx src/cli.ts",
+    "gen:glossary": "node scripts/gen-glossary.mjs",
+    "make:big": "node scripts/make-big.mjs",
+    "start": "vite preview"
+  },
+  "dependencies": {
+    "elastic-input": "^0.27.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
