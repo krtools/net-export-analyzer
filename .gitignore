@@ -7,3 +7,16 @@ TEMP_TEST_DATA/
 .vite/
 # Local assistant settings
 .claude/
+
+# Editors and operating systems
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+.fleet/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
