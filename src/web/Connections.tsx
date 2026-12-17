@@ -33,14 +33,21 @@ function parts(c: ConnectionRow) {
 function SplitBar({ c, scale }: { c: ConnectionRow; scale: number }) {
   const p = parts(c);
   if (!(p.total > 0)) return <span className="splitbar" />;
+  const segments = [
+    { cls: 'stage-connect', label: 'TCP connect', value: p.tcp },
+    { cls: 'stage-tls', label: c.kind === 'quic' ? 'HTTP/3 connect' : 'Handshake round trips', value: p.expected },
+    { cls: 'part-cert', label: 'Certificate check', value: p.cert },
+    { cls: 'part-excess', label: 'Unexplained', value: p.excess },
+    { cls: 'part-unfinished', label: 'Handshake, never finished', value: p.unfinished },
+  ].filter((s) => s.value > 0);
+  const line = (s: (typeof segments)[number]) => `${s.label}: ${ms(s.value)}`;
   return (
-    <span className="splitbar" title={p.unfinished ? `TCP connect ${ms(p.tcp)} · handshake ran for ${ms(p.unfinished)} without finishing` : `TCP connect ${ms(p.tcp)} · round trips ${ms(p.expected)} · certificate check ${ms(p.cert)} · unexplained ${ms(p.excess)}`}>
+    <span className="splitbar" role="img" aria-label={segments.map(line).join(', ')}>
       <span className="splitfill" style={{ width: `${Math.max(2, (p.total / scale) * 100)}%` }}>
-        <i className="stage-connect" style={{ flexGrow: p.tcp }} />
-        <i className="stage-tls" style={{ flexGrow: p.expected }} />
-        <i className="part-cert" style={{ flexGrow: p.cert }} />
-        <i className="part-excess" style={{ flexGrow: p.excess }} />
-        <i className="part-unfinished" style={{ flexGrow: p.unfinished }} />
+        {segments.map((s) => {
+          const others = segments.filter((o) => o !== s);
+          return <i key={s.cls} className={s.cls} style={{ flexGrow: s.value }} title={[line(s), ...(others.length ? ['', ...others.map(line)] : [])].join('\n')} />;
+        })}
       </span>
     </span>
   );

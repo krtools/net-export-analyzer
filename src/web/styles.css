@@ -297,12 +297,32 @@ code {
 .stagebar.empty {
   background: transparent;
 }
-.stagebar .seg {
+.stagebar .barseg {
   flex-basis: 0;
   min-width: 0;
 }
-.breakdown .stagebar {
-  height: 14px;
+.stagebar.labelled {
+  height: 20px;
+  border-radius: 3px;
+}
+.stagebar.labelled .barseg {
+  /* Wide enough to hover even when the stage is a sliver. */
+  min-width: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #14171c;
+  cursor: help;
+}
+.stagebar.labelled .stage-blocked,
+.stagebar.labelled .stage-tls {
+  color: #fff;
+}
+.stagebar.labelled .stage-other {
+  color: var(--text);
 }
 .legend {
   list-style: none;
@@ -1371,7 +1391,11 @@ table.split tr.hot td:nth-child(2) {
 .divider::after {
   content: '';
   position: absolute;
-  inset: -3px;
+  inset: 0 -3px;
+}
+/* Only widened across the bar: past its ends it would make the page scroll. */
+.divider.horizontal::after {
+  inset: -3px 0;
 }
 .divider:hover,
 .divider.dragging,

@@ -192,10 +192,10 @@ export function Compare({ a, b, progress, error, onPick, onClear }: Props) {
             <tr>
               <td className="left">Where the time went</td>
               <td>
-                <StageBar stages={data.ta} title />
+                <StageBar stages={data.ta} labels />
               </td>
               <td>
-                <StageBar stages={data.tb} title />
+                <StageBar stages={data.tb} labels />
               </td>
               <td />
             </tr>
@@ -283,8 +283,8 @@ export function Compare({ a, b, progress, error, onPick, onClear }: Props) {
                     <td>{h.a ? ms(h.a.medianMs) : ''}</td>
                     <td>{h.b ? ms(h.b.medianMs) : ''}</td>
                     <td className={d.cls}>{d.text}</td>
-                    <td className="barcell">{h.a ? <StageBar stages={h.a.stageTotals} title /> : null}</td>
-                    <td className="barcell">{h.b ? <StageBar stages={h.b.stageTotals} title /> : null}</td>
+                    <td className="barcell">{h.a ? <StageBar stages={h.a.stageTotals} /> : null}</td>
+                    <td className="barcell">{h.b ? <StageBar stages={h.b.stageTotals} /> : null}</td>
                   </tr>
                 );
               })}

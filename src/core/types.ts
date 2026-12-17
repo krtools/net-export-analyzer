@@ -9,20 +9,20 @@ export interface ByteSource {
 
 /**
  * Stages a request's wall-clock time is divided into. Order is display order.
- * `id` is stable and used in filters; `label` is what people see.
+ * `id` is stable and used in filters; `label` is what people see, `short` where space is tight.
  */
 export const STAGES = [
-  { id: 'blocked', label: 'Held by browser checks', hint: 'Extensions, policy checks or the page itself held the request before or after the network part.' },
-  { id: 'cache', label: 'Disk cache', hint: 'Looking the response up in, or writing it to, the browser cache.' },
-  { id: 'proxy', label: 'Proxy lookup', hint: 'Working out which proxy (if any) to use for this URL.' },
-  { id: 'queue', label: 'Getting a connection', hint: 'Waiting to be given a connection: queued behind other requests, racing HTTP/3 against HTTP/2, or setting up a connection in ways not broken out below.' },
-  { id: 'dns', label: 'DNS lookup', hint: 'Turning the hostname into an IP address.' },
-  { id: 'connect', label: 'TCP connect', hint: 'Opening the network connection to the server. Roughly one round trip.' },
-  { id: 'tls', label: 'TLS handshake', hint: 'Agreeing encryption keys and checking the server certificate.' },
-  { id: 'send', label: 'Sending request', hint: 'Writing the request headers and body to the connection.' },
-  { id: 'wait', label: 'Waiting for server', hint: 'Request sent; waiting for the first bytes of the response.' },
-  { id: 'download', label: 'Downloading', hint: 'Receiving the response body.' },
-  { id: 'other', label: 'Other', hint: 'Time inside the request that no logged step accounts for.' },
+  { id: 'blocked', label: 'Held by browser checks', short: 'Browser', hint: 'Extensions, policy checks or the page itself held the request before or after the network part.' },
+  { id: 'cache', label: 'Disk cache', short: 'Cache', hint: 'Looking the response up in, or writing it to, the browser cache.' },
+  { id: 'proxy', label: 'Proxy lookup', short: 'Proxy', hint: 'Working out which proxy (if any) to use for this URL.' },
+  { id: 'queue', label: 'Getting a connection', short: 'Connection', hint: 'Waiting to be given a connection: queued behind other requests, racing HTTP/3 against HTTP/2, or setting up a connection in ways not broken out below.' },
+  { id: 'dns', label: 'DNS lookup', short: 'DNS', hint: 'Turning the hostname into an IP address.' },
+  { id: 'connect', label: 'TCP connect', short: 'TCP', hint: 'Opening the network connection to the server. Roughly one round trip.' },
+  { id: 'tls', label: 'TLS handshake', short: 'TLS', hint: 'Agreeing encryption keys and checking the server certificate.' },
+  { id: 'send', label: 'Sending request', short: 'Send', hint: 'Writing the request headers and body to the connection.' },
+  { id: 'wait', label: 'Waiting for server', short: 'Server', hint: 'Request sent; waiting for the first bytes of the response.' },
+  { id: 'download', label: 'Downloading', short: 'Download', hint: 'Receiving the response body.' },
+  { id: 'other', label: 'Other', short: 'Other', hint: 'Time inside the request that no logged step accounts for.' },
 ] as const;
 
 export type StageId = (typeof STAGES)[number]['id'];

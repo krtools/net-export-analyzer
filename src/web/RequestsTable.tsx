@@ -143,14 +143,14 @@ export function RequestsTable({ rows, selected, onSelect, sort, descending, onSo
               <span className="num muted">{bytes(r.bytes)}</span>
               <span className="num strong">{ms(r.duration)}</span>
               {mode === 'share' ? (
-                <StageBar stages={r.stages} title />
+                <StageBar stages={r.stages} />
               ) : (
                 <span className="wf">
                   {marks.map((m, k) => (
                     <i key={k} className="wf-mark" style={{ left: `${m.left}%` }} title={`${describeEvent(m.name).label} at ${(m.time / 1000).toFixed(2)} s`} />
                   ))}
                   <span className="wf-bar" style={{ left: `${((r.start - range.lo) / range.span) * 100}%`, width: `max(2px, ${(r.duration / range.span) * 100}%)` }}>
-                    <StageBar stages={r.stages} title />
+                    <StageBar stages={r.stages} />
                   </span>
                 </span>
               )}
